@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Adaterm | Ücretsiz Keşif</title>
+</head>
+<body style="background:#0b1220;color:white;font-family:Arial;text-align:center;padding:80px;">
+
+  <h1>Konforun Mühendisliği</h1>
+
+  <form id="form" style="max-width:400px;margin:auto;margin-top:40px;">
+    <input type="text" id="ad" placeholder="Ad Soyad" required style="width:100%;padding:12px;margin-bottom:10px;border-radius:6px;border:none;">
+    <input type="tel" id="telefon" placeholder="Telefon" required style="width:100%;padding:12px;margin-bottom:10px;border-radius:6px;border:none;">
+    <textarea id="mesaj" placeholder="Mesajınız" style="width:100%;padding:12px;margin-bottom:10px;border-radius:6px;border:none;"></textarea>
+    <button type="submit" style="width:100%;padding:12px;background:#22c55e;border:none;border-radius:6px;color:white;font-weight:bold;">Gönder</button>
+  </form>
+
+  <p id="sonuc" style="margin-top:20px;"></p>
+
+<script>
+document.getElementById("form").addEventListener("submit", async function(e){
+  e.preventDefault();
+
+  const data = {
+    ad: document.getElementById("ad").value,
+    telefon: document.getElementById("telefon").value,
+    mesaj: document.getElementById("mesaj").value
+  };
+
+  const res = await fetch("/api/lead", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
+  if(res.ok){
+    document.getElementById("sonuc").innerText = "Talebiniz alındı 🚀";
+  } else {
+    document.getElementById("sonuc").innerText = "Bir hata oluştu.";
+  }
+});
+</script>
+
+</body>
+</html>
